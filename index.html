@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Rookery · Your next move</title>
+  <link rel="icon" href="assets/icon-32.png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="world.css">
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="insights.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="empty-game">
+  <a class="skip-link" href="#main">Skip to game review</a>
+
+  <section class="world-intro" id="intro" aria-labelledby="world-title">
+    <div class="scene" aria-hidden="true"><div class="scene-sky"></div><div class="scene-clouds"></div><div class="scene-hills"></div><div class="scene-castle"></div><div class="scene-meadow"></div></div>
+    <div class="intro-walkers" aria-hidden="true"><span data-piece="p"></span><span data-piece="n" data-color="b"></span><span data-bird="idle" class="walker-bird"></span></div>
+    <div class="intro-copy">
+      <h1 id="world-title">Rookery</h1>
+      <p>Bring a game. See what really happened, and what to try next time.</p>
+      <button class="intro-enter button button-primary" id="enter-courtyard" type="button">Open your board <span aria-hidden="true">↓</span></button>
+      <div class="intro-audio"><button id="intro-music" class="button button-small" type="button" aria-pressed="false">Music off</button><button id="intro-sound" class="button button-small" type="button" aria-pressed="false">Sounds off</button></div>
+      <p id="arrival-message" class="arrival-message" role="status" hidden>Your game is ready. Opening the board…</p>
+    </div>
+  </section>
+
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="Rookery home"><span class="brand-bird" data-bird="idle"></span><span>Rookery</span></a>
+    <nav class="nav-list">
+      <button class="nav-item active" type="button" data-view="review" aria-current="page"><span data-icon="board"></span><span>Review</span></button>
+      <button class="nav-item" type="button" data-view="practice"><span data-icon="flower"></span><span>Practice</span><span id="practice-count" class="nav-count" hidden>0</span></button>
+      <button class="nav-item" type="button" data-view="library"><span data-icon="book"></span><span>Library</span><span id="library-count" class="nav-count">0</span></button>
+      <button class="nav-item" type="button" data-view="insights"><span data-icon="chart"></span><span>Insights</span></button>
+      <button class="nav-item" type="button" data-view="guide"><span data-icon="info"></span><span>Guide</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button id="settings-button" class="nav-item" type="button"><span data-icon="settings"></span><span>Preferences</span></button>
+      <p class="local-note"><span data-icon="shield"></span>Everything stays on this device.</p>
+      <small class="version">Rookery 2.0</small>
+    </div>
+    <div class="sidebar-scene" aria-hidden="true"></div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <h2 id="page-name">Review</h2>
+      <div class="topbar-actions">
+        <button class="icon-button" id="music-toggle-main" type="button" aria-pressed="false"><span data-icon="note-off"></span></button>
+        <button class="icon-button" id="sound-toggle-main" type="button" aria-pressed="false"><span data-icon="volume-off"></span></button>
+        <button class="icon-button mobile-settings" id="settings-button-mobile" type="button" aria-label="Preferences" title="Preferences"><span data-icon="settings"></span></button>
+        <button class="button button-primary" id="new-game" type="button"><span data-icon="plus"></span>Import a game</button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="view-review" class="view">
+        <div class="game-bar">
+          <div class="game-bar-title"><h1 id="game-title">Your board is ready</h1><p id="game-subtitle">Import a game to review it.</p></div>
+          <div class="game-bar-actions"><span id="saved-status" class="status-label">Nothing loaded</span><button class="button button-small" id="share-review" type="button" hidden><span data-icon="share"></span>Share</button><button class="button button-small" id="export-pgn" type="button"><span data-icon="download"></span>Export PGN</button></div>
+        </div>
+
+        <div class="review-layout">
+          <section class="board-column" aria-label="Interactive chessboard">
+            <div class="player-strip" id="top-player"><span class="player-avatar"></span><div class="player-name"><strong id="top-player-name"></strong><span id="top-player-detail"></span></div><div class="player-captures" id="top-captures" aria-label="Captured pieces"></div><span class="player-clock" id="top-clock" hidden></span></div>
+            <div class="board-stage">
+              <div class="eval-meter" role="img" aria-label="Position not analyzed" id="eval-meter"><div id="eval-white"></div><span id="eval-number">—</span></div>
+              <div class="board-frame"><div id="board" class="board" role="grid" aria-label="Chessboard"></div><svg id="board-arrows" class="board-arrows" viewBox="0 0 800 800" aria-hidden="true"></svg><div id="board-effect" class="board-effect" aria-hidden="true"></div></div>
+            </div>
+            <div class="player-strip" id="bottom-player"><span class="player-avatar"></span><div class="player-name"><strong id="bottom-player-name"></strong><span id="bottom-player-detail"></span></div><div class="player-captures" id="bottom-captures" aria-label="Captured pieces"></div><span class="player-clock" id="bottom-clock" hidden></span></div>
+            <div class="board-controls">
+              <div class="playback-controls"><button class="icon-button" id="first-move" type="button" title="First position (Home)" aria-label="First position"><span data-icon="chevrons-left"></span></button><button class="icon-button" id="previous-move" type="button" title="Previous move (←)" aria-label="Previous move"><span data-icon="arrow-left"></span></button><button class="icon-button play-button" id="autoplay" type="button" title="Play moves (Space)" aria-label="Play moves" aria-pressed="false"><span data-icon="play"></span></button><button class="icon-button" id="next-move" type="button" title="Next move (→)" aria-label="Next move"><span data-icon="arrow-right"></span></button><button class="icon-button" id="last-move" type="button" title="Last position (End)" aria-label="Last position"><span data-icon="chevrons-right"></span></button></div>
+              <span id="move-counter">Start position</span>
+              <div class="board-tools"><button class="icon-button" id="toggle-threats" type="button" title="Show what the opponent threatens (T)" aria-label="Show threats" aria-pressed="false"><span data-icon="eye"></span></button><button class="icon-button" id="toggle-arrows" type="button" title="Show arrows (A)" aria-label="Show arrows" aria-pressed="true"><span data-icon="flag"></span></button><button class="icon-button" id="flip-board" type="button" title="Flip board (F)" aria-label="Flip board"><span data-icon="flip"></span></button></div>
+            </div>
+          </section>
+
+          <aside class="review-panel" aria-label="Game analysis">
+            <section class="coach-card" id="coach-card" data-classification="neutral">
+              <div class="coach-bird" id="coach-avatar" data-mood="idle"></div>
+              <div class="coach-bubble">
+                <header class="coach-head"><span id="coach-badge"></span><h2 id="coach-title">Hello! I’m Pip.</h2><span id="coach-eval" class="coach-eval" hidden></span></header>
+                <p id="coach-text" aria-live="polite">Import a game and I’ll walk you through it.</p>
+                <div id="identity-ask" class="identity-ask" hidden><p id="identity-question">Which player are you?</p><div class="identity-options"><button class="button button-small" id="identity-white" type="button"></button><button class="button button-small" id="identity-black" type="button"></button><button class="text-button" id="identity-neither" type="button">Neither</button></div></div>
+                <div id="empty-actions" class="coach-actions"><button class="button button-primary" id="empty-import" type="button">Import your PGN</button><button class="button" id="empty-library" type="button">Try a famous game</button></div>
+                <div id="review-start" class="review-start" hidden><button class="button button-primary button-large" id="analyze-game" type="button"><span data-icon="sparkle"></span>Review this game</button><label class="quality-label" for="review-quality">Depth<select id="review-quality"><option value="quick">Quick</option><option value="standard" selected>Standard</option><option value="deep">Deep</option></select></label></div>
+                <div id="review-progress" class="review-progress" hidden><div class="progress-caption"><span id="progress-message">Setting up the board…</span><strong id="progress-percent">0%</strong></div><div class="progress-track" role="progressbar" aria-label="Game analysis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div><button class="text-button" id="cancel-review" type="button">Stop review</button></div>
+                <div id="review-error" class="review-error" role="alert" hidden></div>
+                <div id="coach-actions" class="coach-actions" hidden></div>
+              </div>
+            </section>
+            <nav id="moment-nav" class="moment-nav" aria-label="Key moments" hidden><button class="button button-small" id="previous-moment" type="button" aria-label="Previous key moment"><span data-icon="arrow-left"></span></button><div id="moment-dots" class="moment-dots"></div><button class="button button-primary button-small" id="next-moment" type="button">Next key moment<span data-icon="arrow-right"></span></button></nav>
+            <section class="graph-card" id="graph-card" hidden><div id="eval-chart" class="eval-chart"></div></section>
+            <div class="panel-tabs" role="tablist" aria-label="Review details"><button role="tab" type="button" id="tab-summary" aria-controls="pane-summary" aria-selected="false" data-panel="summary">Report</button><button role="tab" type="button" id="tab-moves" aria-controls="pane-moves" aria-selected="true" data-panel="moves">Moves</button></div>
+            <section class="panel-pane" id="pane-summary" role="tabpanel" aria-labelledby="tab-summary" hidden><div id="summary-content" class="summary-content"></div></section>
+            <section class="panel-pane" id="pane-moves" role="tabpanel" aria-labelledby="tab-moves"><div class="move-list-header"><span id="opening-name"></span><span id="game-result"></span></div><div id="move-filter" class="move-filter" role="group" aria-label="Highlight moves" hidden></div><div id="move-list" class="move-list" aria-label="Game moves"></div><div class="move-list-footer"><span id="analysis-depth"></span><button id="rerun-review" class="text-button" type="button" hidden>Review again</button></div></section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-practice" class="view" hidden aria-labelledby="practice-title"></section>
+
+      <section id="view-library" class="view" hidden>
+        <div class="view-heading"><div><h1>Your library</h1><p>Games and reviews saved on this device.</p></div><div class="library-toolbar"><label class="search-field"><span data-icon="search"></span><input id="library-search" type="search" placeholder="Find a player, event or opening" aria-label="Search saved games"></label></div></div>
+        <div id="library-grid" class="library-grid"></div>
+        <h2 class="section-title">Famous games</h2>
+        <div id="classics-grid" class="classics-grid"></div>
+      </section>
+
+      <section id="view-insights" class="view" hidden aria-label="Player Insights"></section>
+
+      <section id="view-guide" class="view" hidden>
+        <div class="view-heading"><div><h1>How Rookery reads a game</h1><p>What the labels and numbers mean, and where they come from.</p></div></div>
+        <div class="guide-grid">
+          <article class="guide-card guide-wide"><h2>Move labels</h2><p>Each label reflects how much winning chance a move gave away compared with the engine’s best move. Losing a pawn in an even game matters far more than losing one when you are already a queen ahead.</p><dl id="guide-labels" class="guide-labels"></dl></article>
+          <article class="guide-card"><h2>Accuracy</h2><p id="scoring-explanation"></p></article>
+          <article class="guide-card"><h2>Game rating</h2><p id="rating-explanation"></p></article>
+          <article class="guide-card"><h2>Exploring</h2><p>Move any piece on the board to try an idea. The engine evaluates it as you go, and your original game never changes. Choose <strong>Back to the game</strong> when you are done.</p></article>
+          <article class="guide-card"><h2>Your games stay yours</h2><p>The chess engine is bundled with Rookery and runs on your device. There is no account, no server and no tracking. Chrome deletes your games if you remove Rookery, so save a backup from Preferences now and then.</p><p id="help-links" class="guide-links"></p></article>
+          <article class="guide-card guide-wide"><h2>Keyboard shortcuts</h2><dl class="shortcut-list"><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next move</dd></div><div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Previous or next key moment</dd></div><div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Start or end of the game</dd></div><div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div><div><dt><kbd>B</kbd></dt><dd>Show the best move</dd></div><div><dt><kbd>R</kbd></dt><dd>Retry this move</dd></div><div><dt><kbd>T</kbd></dt><dd>Show threats</dd></div><div><dt><kbd>A</kbd></dt><dd>Arrows on or off</dd></div><div><dt><kbd>F</kbd></dt><dd>Flip the board</dd></div></dl></article>
+          <article class="guide-card guide-wide" id="credits"><h2>Credits and licences</h2><p>Rookery is free software. You may use, share and change it under the <a href="LICENSE.txt" target="_blank">GNU General Public License, version 3</a>. It comes with no warranty, and changed versions need <a href="COPYRIGHT.txt" target="_blank">a different name</a>. <span id="copyright"></span></p><dl class="credit-list"><div><dt>Chess engine</dt><dd><a href="https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.0" target="_blank" rel="noopener noreferrer">Stockfish.js 19 Lite</a>, unmodified, by the Stockfish developers, Chess.com and others. <a href="vendor/STOCKFISH-COPYING.txt" target="_blank">GPL-3.0</a></dd></div><div><dt>Chess rules</dt><dd><a href="https://github.com/jhlywa/chess.js/tree/v1.4.0" target="_blank" rel="noopener noreferrer">chess.js 1.4</a>. <a href="vendor/CHESS-JS-LICENSE.txt" target="_blank">BSD-2-Clause</a></dd></div><div><dt>Opening names</dt><dd><a href="https://github.com/lichess-org/chess-openings" target="_blank" rel="noopener noreferrer">Lichess chess-openings</a>. Public domain (CC0)</dd></div><div><dt>Title font</dt><dd><a href="https://github.com/eifetx/Pixelify-Sans" target="_blank" rel="noopener noreferrer">Pixelify Sans</a>. <a href="assets/OFL.txt" target="_blank">SIL Open Font License 1.1</a></dd></div></dl><p>Rookery is an independent project. It is not affiliated with or endorsed by Chess.com, Lichess or Stockfish.</p></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="import-dialog" class="pixel-dialog"><form id="import-form"><div class="dialog-heading"><h2>Import a game</h2><button class="icon-button" type="button" data-close-dialog aria-label="Close import"><span data-icon="close"></span></button></div><p>Copy the PGN from your chess site, usually found under Share or Export. If the site offers timestamps, include them so Rookery can show how you used your time.</p><label class="field-label" for="pgn-input">PGN</label><textarea id="pgn-input" rows="9" spellcheck="false" placeholder='[White "You"]&#10;[Black "Your opponent"]&#10;&#10;1. e4 e5 2. Nf3 Nc6…' maxlength="150000"></textarea><div id="pgn-status" class="field-status" role="status">One standard game at a time.</div><div class="dialog-actions"><label class="file-button button"><span data-icon="upload"></span>Open a .pgn file<input id="pgn-file" type="file" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label><button class="button" type="button" data-close-dialog>Cancel</button><button id="import-submit" class="button button-primary" type="submit" disabled>Open and review</button></div></form></dialog>
+
+  <dialog id="settings-dialog" class="pixel-dialog settings-dialog"><div class="dialog-heading"><h2>Preferences</h2><button class="icon-button" type="button" data-close-dialog aria-label="Close preferences"><span data-icon="close"></span></button></div>
+    <fieldset><legend>You</legend>
+      <label class="setting-row setting-stack"><span><strong>Your player names</strong><small>As they appear in your PGNs, separated by semicolons. Reviews focus on this player.</small></span><input type="text" id="setting-names" autocomplete="off" spellcheck="false" placeholder="yourname; your-other-name"></label>
+      <label class="setting-row"><span><strong>Key moments for</strong></span><select id="setting-focus"><option value="you">You</option><option value="opponent">Your opponent</option><option value="both">Both players</option></select></label>
+    </fieldset>
+    <fieldset><legend>Sound</legend>
+      <label class="setting-row"><span><strong>Move sounds</strong></span><input type="checkbox" class="switch" id="setting-sound"></label>
+      <label class="setting-row"><span><strong>Sound volume</strong></span><span class="volume-control"><input type="range" id="setting-sound-volume" min="0" max="100" step="1" value="80" aria-label="Sound volume"><output id="sound-volume-value" for="setting-sound-volume">80%</output></span></label>
+      <label class="setting-row"><span><strong>Music</strong></span><input type="checkbox" class="switch" id="setting-music"></label>
+      <label class="setting-row"><span><strong>Soundtrack</strong></span><select id="setting-soundtrack"><option value="courtyard">Courtyard walk</option><option value="study">Quiet study</option></select></label>
+      <label class="setting-row music-volume-row"><span><strong>Music volume</strong><small>Music dips briefly under each move sound.</small></span><span class="volume-control"><input type="range" id="setting-music-volume" min="0" max="100" step="1" value="65" aria-label="Music volume"><output id="music-volume-value" for="setting-music-volume">65%</output></span></label>
+      <label class="setting-row" id="voice-row"><span><strong>Pip reads aloud</strong><small id="voice-note">Uses a voice installed on this computer.</small></span><input type="checkbox" class="switch" id="setting-voice"></label>
+    </fieldset>
+    <fieldset><legend>Board</legend>
+      <div class="setting-row"><span><strong>Colours</strong></span><div class="theme-picker" id="setting-theme" role="radiogroup" aria-label="Board colours"></div></div>
+      <label class="setting-row"><span><strong>Arrows</strong></span><select id="setting-arrows"><option value="both">Best move and coach</option><option value="best">Best move only</option><option value="coach">Coach only</option><option value="none">None</option></select></label>
+      <label class="setting-row"><span><strong>Show verdict on the board</strong></span><input type="checkbox" class="switch" id="setting-labels"></label>
+      <label class="setting-row"><span><strong>Show clocks and time spent</strong><small>When the PGN includes them.</small></span><input type="checkbox" class="switch" id="setting-clocks"></label>
+      <label class="setting-row"><span><strong>Autoplay speed</strong></span><select id="setting-autoplay"><option value="600">Fast</option><option value="1100">Normal</option><option value="1800">Relaxed</option><option value="3000">Slow</option></select></label>
+      <label class="setting-row"><span><strong>Animations</strong></span><input type="checkbox" class="switch" id="setting-animations"></label>
+    </fieldset>
+    <fieldset><legend>Review</legend>
+      <label class="setting-row"><span><strong>Usual depth</strong><small>Deep takes roughly four times as long as Standard.</small></span><select id="setting-quality"><option value="quick">Quick</option><option value="standard">Standard</option><option value="deep">Deep</option></select></label>
+    </fieldset>
+    <fieldset><legend>Your saved data</legend>
+      <div class="setting-row setting-stack"><span><strong>Backup</strong><small>One file with your games, reviews, practice progress and player names. Restoring adds to your library and never replaces what is already there.</small></span><span class="backup-actions"><button class="button button-small" id="backup-save" type="button"><span data-icon="download"></span>Save a backup</button><label class="file-button button button-small"><span data-icon="upload"></span>Restore a backup<input id="backup-file" type="file" accept=".json,application/json"></label></span><small id="backup-status" role="status"></small></div>
+    </fieldset>
+    <div class="dialog-actions"><button class="text-button danger" id="clear-library" type="button">Clear saved library…</button><button class="button button-primary" type="button" data-close-dialog>Done</button></div>
+  </dialog>
+
+  <dialog id="share-dialog" class="pixel-dialog"><div class="dialog-heading"><h2>Share this review</h2><button class="icon-button" type="button" data-close-dialog aria-label="Close share"><span data-icon="close"></span></button></div><p>Rookery makes these on your device. Nothing is uploaded.</p><canvas id="share-card" class="share-card" width="960" height="540" role="img" aria-label="Review summary card"></canvas><div class="dialog-actions"><button class="button" id="share-text" type="button"><span data-icon="copy"></span>Copy summary</button><button class="button" id="share-pgn" type="button"><span data-icon="download"></span>Annotated PGN</button><button class="button button-primary" id="share-image" type="button"><span data-icon="image"></span>Save image</button></div></dialog>
+
+  <dialog id="confirm-dialog" class="pixel-dialog small-dialog"><div class="dialog-heading"><h2 id="confirm-title">Delete this game?</h2></div><p id="confirm-text">This removes the game and its saved review from this device.</p><div class="dialog-actions"><button class="button" id="confirm-no" type="button">Keep it</button><button class="button button-danger" id="confirm-yes" type="button">Delete game</button></div></dialog>
+  <dialog id="promotion-dialog" class="pixel-dialog small-dialog"><div class="dialog-heading"><h2>Promote to</h2><button class="icon-button" type="button" data-close-dialog aria-label="Cancel promotion"><span data-icon="close"></span></button></div><div id="promotion-choices"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="boot-error" class="boot-error" role="alert" hidden></div>
+</body>
+</html>

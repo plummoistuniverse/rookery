@@ -1,0 +1,33 @@
+Rookery - Chess Review
+Copyright 2026 PlumMoistUniverse
+
+Rookery is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License, version 3, as published by the Free
+Software Foundation. The full text is in LICENSE.txt.
+
+Rookery is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+
+Additional terms, under section 7 of the licence
+
+These apply to Rookery's own code, artwork, music and text:
+
+1. (Section 7c) Modified versions must be clearly marked as changed and must not
+   be presented as the original Rookery.
+2. (Section 7e) The licence does not grant the right to use the name "Rookery",
+   or the Rookery icon as a logo, for a modified version. Please choose a
+   different name and icon.
+
+
+Parts made by others, under their own licences
+
+Stockfish.js 19.0.0 Lite, unmodified      GPL-3.0        vendor/STOCKFISH-COPYING.txt
+  https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.0
+chess.js 1.4.0, unmodified                BSD-2-Clause   vendor/CHESS-JS-LICENSE.txt
+  https://github.com/jhlywa/chess.js/tree/v1.4.0
+Lichess chess-openings (opening names)    CC0 1.0        public domain
+  https://github.com/lichess-org/chess-openings
+Pixelify Sans                             OFL 1.1        assets/OFL.txt
+  https://github.com/eifetx/Pixelify-Sans

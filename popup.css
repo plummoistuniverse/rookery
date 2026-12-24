@@ -1,0 +1,50 @@
+@font-face { font-family: 'Pixelify Sans'; src: url('assets/PixelifySans.ttf') format('truetype'); font-weight: 400 700; }
+:root {
+  --ink: #2e2545; --soft: #5f5679; --paper: #fffaf0; --line: #5a4258; --sun: #f7b733; --info: #3673c9;
+  --frame: 0 -3px 0 0 var(--line), 0 3px 0 0 var(--line), -3px 0 0 0 var(--line), 3px 0 0 0 var(--line);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { width: 380px; margin: 0; background: var(--paper); color: var(--ink); font: 500 14px/1.45 ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+h1 { flex: 1; color: #fff; font: 600 31px/1 'Pixelify Sans', sans-serif; text-shadow: 0 2px 0 var(--line), 2px 0 0 var(--line), -2px 0 0 var(--line), 0 -2px 0 var(--line), 0 4px 0 var(--line); }
+h2 { font: 600 17px/1.2 'Pixelify Sans', sans-serif; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--info); outline-offset: 3px; }
+header { display: flex; align-items: center; gap: 10px; height: 96px; padding: 0 17px 8px 14px; background: url('assets/scenes/strip.png') 30% 100% / 480px 96px repeat-x #8bd0f3; image-rendering: pixelated; box-shadow: 0 3px 0 var(--line); }
+.bird { width: 72px; height: 72px; align-self: end; }
+.bird svg, .player svg { display: block; width: 100%; height: 100%; }
+.button { min-height: 36px; margin: 3px; padding: 4px 12px; border: 0; background: var(--paper); font-weight: 700; box-shadow: var(--frame), inset 0 -4px 0 #00000012; }
+.button:hover:not(:disabled) { background: #fff1cf; }
+.button:active:not(:disabled) { transform: translateY(2px); }
+.primary { width: calc(100% - 6px); min-height: 46px; background: var(--sun); font-size: 16px; }
+.primary:hover:not(:disabled) { background: #ffc64f; }
+.primary:disabled { background: #efe8dc; color: #8d869c; }
+main { padding: 16px 17px 15px; }
+main > label { display: block; margin-bottom: 8px; font-weight: 700; }
+textarea { display: block; width: calc(100% - 6px); margin: 3px; padding: 10px; border: 0; background: #fff; font: 500 13px/1.45 ui-monospace, Menlo, monospace; resize: none; box-shadow: var(--frame); }
+.tools { display: flex; align-items: center; gap: 16px; margin: 10px 3px 0; }
+.link { padding: 0; border: 0; background: none; color: var(--info); font-size: 13px; font-weight: 700; cursor: pointer; }
+.link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.file { position: relative; overflow: hidden; }
+.file input { position: absolute; inset: 0; opacity: 0; font-size: 0; cursor: pointer; }
+.file:focus-within { outline: 3px solid var(--info); outline-offset: 3px; }
+#draft-state { margin-left: auto; color: var(--soft); font-size: 13px; opacity: 0; }
+#draft-state.is-visible { opacity: 1; }
+#game-preview { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2px 10px; margin: 13px 0 0; padding: 10px 12px; background: #edf6dc; }
+.player { display: grid; justify-items: center; min-width: 0; }
+.player span { width: 48px; height: 48px; }
+.player strong { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#game-result { font: 600 20px/1 'Pixelify Sans', sans-serif; }
+#game-details { grid-column: 1 / -1; color: var(--soft); font-size: 13px; text-align: center; }
+.status { min-height: 21px; margin: 10px 3px 9px; color: var(--soft); font-size: 13px; }
+.status.is-ready { color: #2b6a22; font-weight: 700; }
+.status.is-error { color: #a3302d; font-weight: 700; }
+.recent { margin-top: 15px; padding-top: 12px; border-top: 2px solid #f1e5cd; }
+.recent-title { display: flex; align-items: center; justify-content: space-between; }
+.recent-game { display: flex; justify-content: space-between; gap: 10px; width: 100%; margin-top: 5px; padding: 7px 8px; border: 0; background: none; text-align: left; }
+.recent-game:hover { background: #fff1cf; }
+.recent-game span { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.recent-game small { flex: none; color: var(--soft); font-size: 13px; }

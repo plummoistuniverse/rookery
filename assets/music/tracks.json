@@ -1,0 +1,29 @@
+{
+  "original": true,
+  "source": "scripts/compose-music.mjs",
+  "sampleRate": 44100,
+  "tracks": {
+    "courtyard": {
+      "title": "Courtyard Beyond the Gate",
+      "character": "The original exploration tune, remixed softer: gentler percussion and a rounder lead.",
+      "bpm": 112,
+      "bars": 32,
+      "loopStart": 0.25,
+      "loopSeconds": 68.57142857142857,
+      "peak": 0.3528,
+      "rms": 0.0745,
+      "bytes": 942282
+    },
+    "study": {
+      "title": "Quiet Study",
+      "character": "A slow felt-piano piece with a few garden bells and no drums, made for thinking.",
+      "bpm": 66,
+      "bars": 24,
+      "loopStart": 0.25,
+      "loopSeconds": 87.27272108843538,
+      "peak": 0.3073,
+      "rms": 0.0577,
+      "bytes": 1046554
+    }
+  }
+}

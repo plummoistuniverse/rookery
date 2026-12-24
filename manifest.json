@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Rookery — Chess Review",
+  "short_name": "Rookery",
+  "version": "2.0.0",
+  "description": "Private chess game review with a friendly coach, retries and practice. Everything runs on your computer.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "Rookery · Review a game",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'"
+  },
+  "incognito": "not_allowed"
+}

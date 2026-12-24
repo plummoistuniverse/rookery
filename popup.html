@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Rookery</title>
+  <link rel="icon" href="assets/icon-32.png">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <span class="bird" id="popup-bird" aria-hidden="true"></span>
+    <h1>Rookery</h1>
+    <button class="button" id="open-dashboard" type="button">Open board</button>
+  </header>
+  <main>
+    <label for="pgn-input">Paste a game</label>
+    <textarea id="pgn-input" rows="6" maxlength="150000" spellcheck="false" autocomplete="off" placeholder="1. e4 e5 2. Nf3 Nc6…" aria-describedby="status"></textarea>
+    <div class="tools">
+      <label class="link file" for="pgn-file">Open a .pgn file<input id="pgn-file" type="file" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label>
+      <button class="link" id="clear-button" type="button">Clear</button>
+      <span id="draft-state" role="status" aria-live="polite">Draft saved</span>
+    </div>
+    <section id="game-preview" aria-label="Game preview" hidden>
+      <div class="player"><span id="white-piece" aria-hidden="true"></span><strong id="white-name">White</strong></div>
+      <span id="game-result">*</span>
+      <div class="player"><span id="black-piece" aria-hidden="true"></span><strong id="black-name">Black</strong></div>
+      <p id="game-details"></p>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite">Paste a PGN or open a file to begin.</p>
+    <button class="button primary" id="review-button" type="button" disabled>Review this game</button>
+    <section class="recent" aria-labelledby="recent-title">
+      <div class="recent-title"><h2 id="recent-title">Recent games</h2><button class="link" id="shelf-button" type="button"><span id="library-count">Library</span></button></div>
+      <div id="recent-games"></div>
+    </section>
+  </main>
+</body>
+</html>
