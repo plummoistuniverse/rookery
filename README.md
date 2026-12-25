@@ -2,6 +2,8 @@
 
 A private chess game review for Chrome. Paste a PGN, and Pip the rook-crowned bird walks you through the moments that mattered: what happened, why, and what to try next time. The engine is built in, so your games never leave your computer.
 
+**[Get Rookery free on the Chrome Web Store](https://chromewebstore.google.com/detail/agdgddkelafcicpmakcdhcpkmmjjdfao)** · [Watch the promo video](https://youtu.be/ivmwrsysHFQ)
+
 ## Reviewing a game
 
 - **Report**: accuracy, a game-rating estimate and a count of every move label for both players, grades for the opening, middlegame and endgame, the opening's name, time spent per move and what your mistakes had in common. Click any number to jump to those moves.
@@ -29,7 +31,11 @@ Labels use the winning-chance thresholds Chess.com publishes. Accuracy was fitte
 
 Rookery is an independent project, not affiliated with Chess.com, Lichess or Stockfish.
 
-## Install from source
+## Install
+
+The easy way: open [Rookery on the Chrome Web Store](https://chromewebstore.google.com/detail/agdgddkelafcicpmakcdhcpkmmjjdfao) and click **Add to Chrome**.
+
+To install from source instead:
 
 1. Download this repository and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
